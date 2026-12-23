@@ -1,0 +1,1062 @@
+
+/* =========================================
+   SCHOOL PROBLEM HUB
+   PLATFORM ADMINISTRATION
+   ========================================= */
+
+/* =========================================
+   1. BASE
+========================================= */
+
+.platform-login-page,
+.platform-dashboard {
+  min-height: 100vh;
+  background: #f4f6fa;
+  color: #172033;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.platform-login-page *,
+.platform-dashboard *,
+.platform-modal * {
+  box-sizing: border-box;
+}
+
+.platform-login-page button:focus-visible,
+.platform-login-page input:focus-visible,
+.platform-dashboard button:focus-visible,
+.platform-dashboard input:focus-visible,
+.platform-modal button:focus-visible,
+.platform-modal input:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.platform-login-page button:disabled,
+.platform-dashboard button:disabled,
+.platform-modal button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   2. LOGIN & PASSWORD RESET
+========================================= */
+
+.platform-login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.platform-login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px;
+  background: #fff;
+  border: 1px solid #e5e9f0;
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(20, 35, 60, 0.08);
+}
+
+.platform-login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 30px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.platform-login-logo {
+  margin-bottom: 8px;
+  font-size: 38px;
+}
+
+.platform-login-brand small {
+  color: #64748b;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.platform-login-heading {
+  margin-bottom: 26px;
+}
+
+.platform-eyebrow {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.platform-login-heading h1 {
+  margin: 8px 0;
+  font-size: 28px;
+  line-height: 1.25;
+}
+
+.platform-login-heading p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.platform-forgot-password {
+  display: block;
+  margin: 18px auto 0;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.platform-forgot-password:hover:not(:disabled) {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.platform-login-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f5;
+  color: #64748b;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* =========================================
+   3. FORMS
+========================================= */
+
+.platform-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 18px;
+}
+
+.platform-form-group label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.platform-form-group input {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #d7deea;
+  border-radius: 9px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.platform-form-group input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.platform-form-group input:disabled {
+  background: #f1f5f9;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.platform-form-group input::placeholder,
+.platform-toolbar input::placeholder,
+.platform-modal input::placeholder {
+  color: #94a3b8;
+}
+
+/* Checkbox */
+
+.platform-form-group input[type="checkbox"] {
+  width: 18px;
+  min-height: 18px;
+  height: 18px;
+  padding: 0;
+  flex-shrink: 0;
+  accent-color: #2563eb;
+}
+
+/* Color picker */
+
+.platform-form-group input[type="color"] {
+  width: 72px;
+  min-height: 44px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+/* File input */
+
+.platform-form-group input[type="file"] {
+  min-height: 0;
+  padding: 9px 11px;
+  font-size: 12px;
+}
+
+.platform-form-group small {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Warning */
+
+.platform-warning-text {
+  display: block;
+  margin-top: 6px;
+  color: #a11b1b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Inline checkbox */
+
+.platform-inline-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Logo preview */
+
+.platform-logo-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.platform-logo-preview img {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border: 1px solid #e1e8f1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* Password visibility */
+
+.platform-password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.platform-password-wrapper input {
+  padding-right: 90px;
+}
+
+.platform-password-toggle {
+  position: absolute;
+  right: 10px;
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =========================================
+   4. NOTIFICATIONS
+========================================= */
+
+.platform-error,
+.platform-success {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.platform-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.platform-success {
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  color: #047857;
+}
+
+/* =========================================
+   5. BUTTONS
+========================================= */
+
+.platform-login-button,
+.platform-primary-button {
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #2563eb;
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.platform-login-button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.platform-login-button:hover:not(:disabled),
+.platform-primary-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.platform-login-button:active:not(:disabled),
+.platform-primary-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.platform-secondary-button,
+.platform-danger-button,
+.platform-activate-button,
+.platform-logout-button {
+  min-height: 38px;
+  padding: 9px 13px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  background: white;
+  color: #334155;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.platform-secondary-button:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.platform-danger-button {
+  border-color: #fecaca;
+  background: #fff7f7;
+  color: #b91c1c;
+}
+
+.platform-danger-button:hover:not(:disabled) {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.platform-activate-button {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #047857;
+}
+
+.platform-activate-button:hover:not(:disabled) {
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.platform-secondary-button:disabled,
+.platform-danger-button:disabled,
+.platform-activate-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Inline link button */
+
+.platform-link-button {
+  display: inline;
+  min-height: 0;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.platform-link-button:hover:not(:disabled) {
+  color: #1d4ed8;
+}
+
+.platform-link-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   6. DASHBOARD HEADER
+========================================= */
+
+.platform-dashboard {
+  padding: 30px;
+}
+
+.platform-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 1150px;
+  margin: 0 auto 28px;
+}
+
+.platform-dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.platform-dashboard-logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #dbeafe;
+  font-size: 22px;
+}
+
+.platform-dashboard-brand strong,
+.platform-dashboard-brand small {
+  display: block;
+}
+
+.platform-dashboard-brand strong {
+  font-size: 12px;
+  letter-spacing: 0.7px;
+}
+
+.platform-dashboard-brand small {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.platform-dashboard-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.25;
+}
+
+.platform-dashboard-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.platform-logout-button {
+  flex-shrink: 0;
+  min-height: 42px;
+}
+
+.platform-logout-button:hover {
+  border-color: #fca5a5;
+  color: #b91c1c;
+  background: #fff7f7;
+}
+
+/* =========================================
+   7. STATISTICS
+========================================= */
+
+.platform-stats,
+.platform-schools-section {
+  max-width: 1150px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.platform-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.platform-stat-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e5e9f0;
+  border-radius: 13px;
+  background: #fff;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.platform-stat-card:hover {
+  box-shadow: 0 5px 18px rgba(20, 35, 60, 0.05);
+  transform: translateY(-2px);
+}
+
+.platform-stat-card span {
+  display: block;
+  margin-bottom: 10px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.platform-stat-card strong {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   8. SCHOOL MANAGEMENT SECTION
+========================================= */
+
+.platform-schools-section {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e5e9f0;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.platform-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.platform-section-heading h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+
+.platform-section-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   9. SCHOOL FORM
+========================================= */
+
+.platform-school-form {
+  min-width: 0;
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  background: #f8fafc;
+  overflow-wrap: anywhere;
+}
+
+.platform-school-form h3 {
+  margin: 0 0 20px;
+  font-size: 16px;
+}
+
+.platform-school-form > p {
+  margin: -8px 0 18px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.platform-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+.platform-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* =========================================
+   10. SEARCH TOOLBAR
+========================================= */
+
+.platform-toolbar {
+  margin: 0 0 14px;
+}
+
+.platform-toolbar input {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid #d7deea;
+  border-radius: 10px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.platform-toolbar input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* =========================================
+   11. SCHOOL CARDS
+========================================= */
+
+.platform-school-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.platform-school-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  background: #fff;
+  overflow-wrap: anywhere;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.platform-school-card:hover {
+  border-color: #d5deeb;
+  box-shadow: 0 4px 14px rgba(20, 35, 60, 0.04);
+}
+
+.platform-school-identity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.platform-school-logo,
+.platform-school-logo-placeholder {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.platform-school-logo {
+  border: 1px solid #e1e8f1;
+  background: #fff;
+}
+
+.platform-school-logo-placeholder {
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.platform-school-details {
+  min-width: 0;
+}
+
+.platform-school-details h3 {
+  overflow-wrap: anywhere;
+  margin: 0 0 4px;
+  color: #172033;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.platform-school-details span,
+.platform-school-details small {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.platform-school-details small {
+  margin-top: 6px;
+}
+
+.platform-school-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.platform-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.platform-status-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.platform-status-inactive {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* =========================================
+   12. EMPTY STATES
+========================================= */
+
+.platform-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 45px 15px;
+  color: #64748b;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.platform-empty-state > span {
+  font-size: 35px;
+}
+
+.platform-empty-state h3 {
+  margin: 4px 0;
+  color: #334155;
+  font-size: 16px;
+}
+
+.platform-empty-state p {
+  margin: 0;
+}
+
+.platform-empty-state button {
+  margin-top: 12px;
+}
+
+/* =========================================
+   13. CONFIRMATION MODAL
+========================================= */
+
+.platform-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(16, 38, 77, 0.55);
+  overflow-y: auto;
+}
+
+.platform-modal {
+  width: min(480px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid #e5e9f0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(20, 50, 90, 0.3);
+}
+
+.platform-modal h3 {
+  margin: 0 0 12px;
+  color: #172033;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.platform-modal p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.platform-modal label {
+  display: block;
+  margin: 14px 0 6px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.platform-modal input {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #d7deea;
+  border-radius: 10px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+}
+
+.platform-modal input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.platform-modal .platform-form-actions {
+  margin-top: 22px;
+}
+
+/* =========================================
+   14. FOOTER
+========================================= */
+
+.platform-dashboard-footer {
+  max-width: 1150px;
+  margin: 28px auto 0;
+  padding-bottom: 12px;
+  color: #64748b;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* =========================================
+   15. TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .platform-dashboard {
+    padding: 22px;
+  }
+
+  .platform-school-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .platform-school-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+/* =========================================
+   16. MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .platform-dashboard {
+    padding: 18px 13px;
+  }
+
+  .platform-dashboard-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .platform-dashboard-brand {
+    margin-bottom: 20px;
+  }
+
+  .platform-dashboard-header h1 {
+    font-size: 24px;
+  }
+
+  .platform-dashboard-header p {
+    font-size: 13px;
+  }
+
+  .platform-logout-button {
+    align-self: flex-start;
+    min-height: 44px;
+  }
+
+  .platform-stats {
+    gap: 8px;
+  }
+
+  .platform-stat-card {
+    padding: 13px 10px;
+  }
+
+  .platform-stat-card span {
+    min-height: 30px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .platform-stat-card strong {
+    font-size: 23px;
+  }
+
+  .platform-schools-section {
+    padding: 15px 12px;
+  }
+
+  .platform-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .platform-section-heading > button {
+    width: 100%;
+  }
+
+  .platform-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-school-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .platform-school-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .platform-school-actions button {
+    min-height: 44px;
+    flex: 1 1 auto;
+  }
+
+  .platform-school-form {
+    padding: 15px;
+  }
+
+  .platform-school-form .platform-form-actions {
+    flex-direction: column;
+  }
+
+  .platform-school-form .platform-form-actions button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .platform-login-card {
+    padding: 25px 20px;
+  }
+
+  .platform-modal {
+    padding: 22px 18px;
+  }
+
+  .platform-modal .platform-form-actions {
+    flex-direction: column;
+  }
+
+  .platform-modal .platform-form-actions button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+/* =========================================
+   17. SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .platform-dashboard {
+    padding: 14px 9px;
+  }
+
+  .platform-stats {
+    gap: 6px;
+  }
+
+  .platform-stat-card {
+    padding: 11px 8px;
+  }
+
+  .platform-stat-card span {
+    font-size: 10px;
+  }
+
+  .platform-stat-card strong {
+    font-size: 20px;
+  }
+
+  .platform-school-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .platform-school-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   18. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .platform-dashboard *,
+  .platform-login-page *,
+  .platform-modal * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
