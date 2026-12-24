@@ -1,3 +1,4 @@
+
 import { useState, useRef, useEffect } from "react";
 import type {
   FormEvent,
@@ -7,6 +8,7 @@ import type {
 } from "react";
 import AdminRoute from "./admin/AdminRoute";
 import PlatformAdminRoute from "./admin/PlatformAdminRoute";
+import SalesPage from "./SalesPage";
 import { supabase } from "./lib/supabase";
 import "./admin/admin.css";
 
@@ -124,7 +126,6 @@ function SuccessView({
   const [copyLabel, setCopyLabel] = useState("📋 Copier le code");
   const [copied, setCopied] = useState(false);
 
-  // Le code n'est affiché qu'une seule fois : on prévient avant de perdre la page.
   useEffect(() => {
     if (copied) return;
 
@@ -202,8 +203,6 @@ function ReportWizard({
     }
   }, [step]);
 
-  // Un texte déjà écrit ne doit pas disparaître par accident
-  // (rafraîchissement, onglet fermé). Rien n'est stocké sur l'appareil.
   const hasDraft = formData.description.trim().length > 0;
 
   useEffect(() => {
@@ -242,7 +241,6 @@ function ReportWizard({
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    // « Entrée » sur une étape intermédiaire passe à l'étape suivante.
     if (step < 3) {
       goToStep((step + 1) as WizardStep);
       return;
@@ -338,7 +336,6 @@ function ReportWizard({
         </div>
       </div>
 
-      {/* ÉTAPE 1 : CATÉGORIE */}
       {step === 1 && (
         <div className="wizard-panel">
           <h1 className="wizard-title">
@@ -395,7 +392,6 @@ function ReportWizard({
         </div>
       )}
 
-      {/* ÉTAPE 2 : FAITS + URGENCE */}
       {step === 2 && (
         <div className="wizard-panel">
           <h1 className="wizard-title">Raconte-nous les faits *</h1>
@@ -467,7 +463,6 @@ function ReportWizard({
         </div>
       )}
 
-      {/* ÉTAPE 3 : PRÉCISIONS + ENVOI */}
       {step === 3 && (
         <div className="wizard-panel">
           <h1 className="wizard-title">Précisions (facultatif)</h1>
@@ -737,6 +732,9 @@ export default function App() {
   const isPlatformAdmin =
     pathParts.length === 1 && pathParts[0] === "platform-admin";
 
+  // Public sales homepage: /
+  const isHomePage = pathParts.length === 0;
+
   const isAdminPage = pathParts.length === 2 && pathParts[1] === "admin";
 
   const schoolSlug = pathParts[0] ?? "";
@@ -757,7 +755,8 @@ export default function App() {
       setSchoolRetryable(false);
       setSchoolLoading(true);
 
-      if (isPlatformAdmin) {
+      // These routes do not need a school lookup.
+      if (isPlatformAdmin || isHomePage) {
         setSchoolLoading(false);
         return;
       }
@@ -814,10 +813,16 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [schoolSlug, isPlatformAdmin, pathname, retryKey]);
+  }, [schoolSlug, isPlatformAdmin, isHomePage, pathname, retryKey]);
 
+  // Platform administration.
   if (isPlatformAdmin) {
     return <PlatformAdminRoute />;
+  }
+
+  // Public marketing homepage.
+  if (isHomePage) {
+    return <SalesPage />;
   }
 
   if (schoolLoading) {
@@ -844,6 +849,7 @@ export default function App() {
     );
   }
 
+  // School administration.
   if (isAdminPage) {
     return (
       <AdminRoute
@@ -864,6 +870,7 @@ export default function App() {
     </div>
   );
 
+  // Student report tracking.
   if (showTracking) {
     return branded(
       <TrackingView
@@ -875,6 +882,7 @@ export default function App() {
     );
   }
 
+  // Successful report submission.
   if (reportNumber) {
     return branded(
       <SuccessView
@@ -884,6 +892,7 @@ export default function App() {
     );
   }
 
+  // Student reporting portal.
   return branded(
     <main className="wizard-page">
       <MinimalHeader
@@ -908,3 +917,4 @@ export default function App() {
     </main>,
   );
 }
+
