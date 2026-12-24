@@ -7,7 +7,7 @@ import type {
   ReactNode,
 } from "react";
 import AdminRoute from "./admin/AdminRoute";
-import PlatformAdminRoute from "./admin/PlatformAdminRoute";
+import PlatformAdminRoute from "./platform-admin/PlatformAdminRoute";
 import SalesPage from "./SalesPage";
 import { supabase } from "./lib/supabase";
 import "./admin/admin.css";
