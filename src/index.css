@@ -148,4 +148,70 @@
   .sales-dossier-grid { grid-template-columns: 1fr 1fr; }
 }
 
+/* ---------- Priorité sur les autres CSS du projet ---------- */
+body:has(.sales-page) { margin: 0; padding: 0; }
+#root:has(.sales-page) { margin: 0; padding: 0; width: 100%; max-width: none; }
+
+html .sales-page, html .sales-page *,
+html .sales-page *::before, html .sales-page *::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Fonds et couleurs du texte */
+html .sales-page .sales-hero,
+html .sales-page .sales-section:not(.sales-alt):not(.sales-offer) {
+  background: var(--blue) !important;
+  color: #fff !important;
+}
+html .sales-page .sales-hero :is(h1, .sales-lead, .sales-lead strong, .sales-link),
+html .sales-page .sales-card :is(h3, p, li),
+html .sales-page .sales-section h2 { color: inherit !important; }
+html .sales-page .sales-badge {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: var(--yellow) !important;
+}
+html .sales-page .sales-hero h1 { font-size: clamp(42px, 10vw, 104px) !important; }
+
+/* Étiquettes sous le bouton */
+html .sales-page .sales-chips li {
+  background: transparent !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+html .sales-page .sales-chips li::before,
+html .sales-page .sales-chips li::after { content: none !important; }
+
+/* Numéros des étapes */
+html .sales-page .sales-step-number {
+  display: block !important;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  color: var(--blue) !important;
+  line-height: 1.1 !important;
+}
+html .sales-page .sales-step-number::before,
+html .sales-page .sales-step-number::after { content: none !important; }
+
+/* Aperçu téléphone */
+html .sales-page :is(.sales-phone, .sales-phone-screen) {
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: #fff !important;
+  transform: none !important;
+}
+html .sales-page .sales-phone { padding: 20px !important; }
+html .sales-page .sales-phone-screen { padding: 0 !important; }
+
 
