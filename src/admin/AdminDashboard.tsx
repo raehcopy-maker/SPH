@@ -1,12 +1,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
-import {
-  disablePush,
-  enablePush,
-  getPushState,
-  type PushState,
-} from "../lib/push";
 
 // ==========================================
 // TYPES & CONSTANTS
@@ -99,21 +93,6 @@ function matchesFilter(report: Report, filter: string): boolean {
   return report.status === filter;
 }
 
-function getStatusLabel(status: string | null): string {
-  switch (status) {
-    case "New":
-      return "Nouveau";
-    case "Reviewing":
-      return "En cours d'examen";
-    case "Investigating":
-      return "En cours d'investigation";
-    case "Resolved":
-      return "Résolu";
-    default:
-      return status ?? "Statut inconnu";
-  }
-}
-
 // ==========================================
 // MAIN DASHBOARD
 // ==========================================
@@ -146,9 +125,6 @@ export default function AdminDashboard({
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [pageCount, setPageCount] = useState(1);
-
-  const [pushState, setPushState] = useState<PushState>("default");
-  const [pushBusy, setPushBusy] = useState(false);
 
   const loadedOnce = useRef(false);
   const requestCounter = useRef(0);
@@ -388,50 +364,8 @@ export default function AdminDashboard({
   }, [priorityReports.length, schoolName]);
 
   // ==========================================
-  // PUSH NOTIFICATIONS
-  // ==========================================
-
-  useEffect(() => {
-    let active = true;
-
-    getPushState()
-      .then((state) => {
-        if (active) setPushState(state);
-      })
-      .catch((pushError) => {
-        console.error("Push state error:", pushError);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  async function togglePush(enable: boolean) {
-    if (pushBusy) return;
-
-    setPushBusy(true);
-    setError("");
-
-    try {
-      setPushState(enable ? await enablePush() : await disablePush());
-    } catch (pushError) {
-      console.error("Push error:", pushError);
-
-      setError(
-        enable
-          ? "Impossible d'activer les notifications."
-          : "Impossible de désactiver les notifications.",
-      );
-    } finally {
-      setPushBusy(false);
-    }
-  }
-
-  // ==========================================
   // REALTIME
   // Separate INSERT and UPDATE subscriptions.
-  // No DELETE subscription with school_id filter.
   // ==========================================
 
   useEffect(() => {
@@ -481,7 +415,6 @@ export default function AdminDashboard({
         ),
       );
 
-      // Never overwrite locally edited report details.
       if (!dirtyRef.current) {
         setSelectedReport((current) =>
           current?.id === changed.id ? changed : current,
@@ -820,53 +753,15 @@ export default function AdminDashboard({
             </p>
           </div>
 
-          <div>
-            {pushState === "default" && (
-              <button
-                type="button"
-                className="refresh-button"
-                onClick={() => void togglePush(true)}
-                disabled={pushBusy}
-              >
-                🔔 Activer les notifications
-              </button>
-            )}
-
-            {pushState === "enabled" && (
-              <button
-                type="button"
-                className="refresh-button"
-                onClick={() => void togglePush(false)}
-                disabled={pushBusy}
-              >
-                🔕 Désactiver les notifications
-              </button>
-            )}
-
-            <button
-              type="button"
-              className="refresh-button"
-              onClick={() => void handleManualRefresh()}
-              disabled={refreshing}
-            >
-              {refreshing ? "↻ Chargement..." : "↻ Actualiser"}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="refresh-button"
+            onClick={() => void handleManualRefresh()}
+            disabled={refreshing}
+          >
+            {refreshing ? "↻ Chargement..." : "↻ Actualiser"}
+          </button>
         </div>
-
-        {pushState === "denied" && (
-          <p role="status">
-            Les notifications sont bloquées. Autorisez-les dans
-            les paramètres du site de votre navigateur pour être
-            alerté des nouveaux signalements.
-          </p>
-        )}
-
-        {pushState === "unsupported" && (
-          <p role="status">
-            Les notifications ne sont pas disponibles sur ce navigateur.
-          </p>
-        )}
 
         <div className="stats-grid">
           <div className="stat-card">
@@ -1036,8 +931,6 @@ function ReportDetail({
   onSave,
   onDirtyChange,
 }: ReportDetailProps) {
-  // Keep the actual database status.
-  // Investigating must not silently become Reviewing.
   const [status, setStatus] = useState(
     report.status ?? "New",
   );
@@ -1057,7 +950,6 @@ function ReportDetail({
     status !== originalStatus ||
     notes.trim() !== originalNotes.trim();
 
-  // Keep dirty-state reference synchronized.
   useEffect(() => {
     onDirtyChange(dirty);
   }, [dirty, onDirtyChange]);
@@ -1066,8 +958,6 @@ function ReportDetail({
     return () => onDirtyChange(false);
   }, [onDirtyChange]);
 
-  // Synchronize incoming report changes only when there
-  // are no unsaved local edits.
   useEffect(() => {
     if (dirty) return;
 
@@ -1294,3 +1184,4 @@ function ReportDetail({
     </div>
   );
 }
+
