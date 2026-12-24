@@ -214,4 +214,24 @@ html .sales-page :is(.sales-phone, .sales-phone-screen) {
 html .sales-page .sales-phone { padding: 20px !important; }
 html .sales-page .sales-phone-screen { padding: 0 !important; }
 
+/* ---------- Contraste du texte ---------- */
+/* Sur fond bleu : blanc */
+html body .sales-page :is(.sales-hero, .sales-section:not(.sales-alt):not(.sales-offer))
+  :is(.sales-section-head p, .sales-center, .sales-lead, .sales-dossier-grid > div:first-child p) {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+/* Sur fond blanc ou jaune : bleu foncé */
+html body .sales-page :is(.sales-card, .sales-faq, .sales-dossier),
+html body .sales-page :is(.sales-card, .sales-faq, .sales-dossier) :is(h3, p, ul, li, summary, dt, dd, code),
+html body .sales-page :is(.sales-alt, .sales-offer) :is(.sales-section-head h2, .sales-section-head p, .sales-closing) {
+  color: #0d1f70 !important;
+  opacity: 1 !important;
+}
+html body .sales-page :is(.sales-card:not(.sales-with), .sales-faq) {
+  background: #fff !important;
+}
+html body .sales-page .sales-with { background: #ffd400 !important; }
+html body .sales-page .sales-step-number { color: #1537c9 !important; }
+
 
