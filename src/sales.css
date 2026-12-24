@@ -1,0 +1,506 @@
+.sales-page {
+  --s-primary: #123b78;
+  --s-accent: #2871d8;
+  --s-light: #edf5ff;
+  --s-text: #10264d;
+  --s-muted: #5b6b82;
+  --s-border: #e1e8f1;
+  --s-warn-bg: #fff3cd;
+  --s-warn-text: #805b00;
+
+  background: #ffffff;
+  color: var(--s-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+.sales-page h1,
+.sales-page h2,
+.sales-page h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.sales-page p {
+  margin: 0;
+}
+
+.sales-wrap {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.sales-narrow {
+  max-width: 680px;
+}
+
+.sales-center {
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--s-muted);
+}
+
+/* ---------- Header ---------- */
+
+.sales-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--s-border);
+  backdrop-filter: blur(10px);
+}
+
+.sales-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 60px;
+}
+
+.sales-logo {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* ---------- Boutons ---------- */
+
+.sales-btn {
+  display: inline-block;
+  padding: 16px 26px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--s-primary);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(16, 59, 120, 0.28);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.sales-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.sales-btn-small {
+  padding: 10px 16px;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+/* ---------- Hero ---------- */
+
+.sales-hero {
+  padding: 40px 0 56px;
+  background: linear-gradient(180deg, var(--s-light) 0%, #ffffff 100%);
+}
+
+.sales-hero-grid {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+.sales-badge {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--s-warn-bg);
+  color: var(--s-warn-text);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sales-hero h1 {
+  font-size: clamp(32px, 8vw, 54px);
+}
+
+.sales-lead {
+  margin: 18px 0 26px;
+  color: var(--s-muted);
+  font-size: 18px;
+}
+
+.sales-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sales-chips li {
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--s-border);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sales-chips li::before {
+  content: "✓ ";
+  color: #198754;
+}
+
+/* ---------- Téléphone ---------- */
+
+.sales-phone {
+  width: min(300px, 100%);
+  margin: 0 auto;
+  padding: 12px;
+  border-radius: 34px;
+  background: var(--s-primary);
+  box-shadow: 0 24px 60px rgba(16, 59, 120, 0.3);
+}
+
+.sales-phone-screen {
+  display: grid;
+  gap: 10px;
+  padding: 20px 16px 24px;
+  border-radius: 24px;
+  background: #ffffff;
+}
+
+.sales-phone-screen small {
+  color: var(--s-muted);
+  font-weight: 700;
+}
+
+.sales-phone-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--s-border);
+}
+
+.sales-phone-bar span {
+  display: block;
+  width: 33%;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--s-primary);
+}
+
+.sales-phone-screen strong {
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.sales-phone-screen p {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--s-light);
+  color: #17447f;
+  font-size: 12px;
+}
+
+.sales-tile {
+  padding: 12px;
+  border: 2px solid var(--s-border);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sales-tile.selected {
+  border-color: var(--s-primary);
+  background: var(--s-light);
+}
+
+/* ---------- Sections ---------- */
+
+.sales-section {
+  padding: 56px 0;
+}
+
+.sales-alt {
+  background: #f7faff;
+}
+
+.sales-section h2 {
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: clamp(26px, 6vw, 38px);
+}
+
+.sales-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.sales-card {
+  padding: 22px;
+  border: 1px solid var(--s-border);
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.sales-card h3 {
+  margin: 8px 0 6px;
+  font-size: 18px;
+}
+
+.sales-card p {
+  color: var(--s-muted);
+}
+
+.sales-icon {
+  font-size: 28px;
+}
+
+.sales-quote {
+  margin-top: 30px;
+  text-align: center;
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 800;
+  color: var(--s-primary);
+}
+
+.sales-card ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  color: var(--s-muted);
+}
+
+.sales-without {
+  background: #fff7f7;
+  border-color: #f5c2c0;
+}
+
+.sales-with {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.sales-highlight {
+  margin-top: 26px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--s-primary);
+  color: #ffffff;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.sales-steps {
+  padding: 0;
+  list-style: none;
+}
+
+.sales-step-number {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--s-primary);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.sales-steps + .sales-center {
+  margin-top: 30px;
+}
+
+/* ---------- Dossier ---------- */
+
+.sales-dossier-grid {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+
+.sales-dossier-grid h2 {
+  text-align: left;
+}
+
+.sales-dossier-grid p {
+  color: var(--s-muted);
+}
+
+.sales-dossier {
+  padding: 22px;
+  border: 1px solid var(--s-border);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(20, 50, 90, 0.1);
+}
+
+.sales-dossier-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--s-border);
+  color: var(--s-primary);
+}
+
+.sales-urgent {
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #ffe7e4;
+  color: #b42318;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.sales-dossier dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 18px;
+  margin: 14px 0 0;
+}
+
+.sales-dossier dt {
+  color: var(--s-muted);
+  font-size: 13px;
+}
+
+.sales-dossier dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ---------- FAQ ---------- */
+
+.sales-faq {
+  margin-top: 10px;
+  border: 1px solid var(--s-border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.sales-faq summary {
+  padding: 16px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sales-faq p {
+  padding: 0 18px 16px;
+  color: var(--s-muted);
+}
+
+/* ---------- Offre & formulaire ---------- */
+
+.sales-offer {
+  background: var(--s-light);
+  scroll-margin-top: 60px;
+}
+
+.sales-progress {
+  height: 12px;
+  margin: 24px 0 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #ffffff;
+  border: 1px solid var(--s-border);
+}
+
+.sales-progress div {
+  height: 100%;
+  background: var(--s-primary);
+}
+
+.sales-places {
+  text-align: center;
+  color: var(--s-warn-text);
+  font-weight: 800;
+}
+
+.sales-included {
+  margin: 22px 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.sales-form {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(20, 50, 90, 0.1);
+}
+
+.sales-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sales-form input {
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid #d3dcea;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.sales-form input:focus {
+  outline: 2px solid var(--s-accent);
+  border-color: var(--s-accent);
+}
+
+.sales-error {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #b42318;
+  font-size: 14px;
+}
+
+.sales-closing {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--s-primary);
+  font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+
+.sales-footer {
+  padding: 32px 0;
+  background: var(--s-text);
+  color: #ffffff;
+}
+
+.sales-footer .sales-wrap {
+  display: grid;
+  gap: 6px;
+}
+
+.sales-footer span {
+  color: #a9bad3;
+  font-size: 13px;
+}
+
+/* ---------- Écrans larges ---------- */
+
+@media (min-width: 700px) {
+  .sales-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .sales-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .sales-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .sales-hero { padding: 72px 0 80px; }
+  .sales-hero-grid { grid-template-columns: 1.2fr 0.8fr; }
+  .sales-grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .sales-dossier-grid { grid-template-columns: 1fr 1fr; }
+  .sales-section { padding: 80px 0; }
+}
