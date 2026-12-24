@@ -6,7 +6,7 @@ import { createClient } from "@supabase/supabase-js";
 //
 // ⚠️ Vérifie les noms de tes variables d'environnement (voir lib/supabase.ts).
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 
 export const platformSupabase = createClient(supabaseUrl, supabaseKey, {
   auth: {
