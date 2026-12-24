@@ -10,9 +10,9 @@ const PLACES_LEFT = 9;
 const WHATSAPP_NUMBER = "243823098304";
 
 const PAIN = [
-  { icon: "🏫", title: "Dans la cour", text: "Un élève est moqué chaque jour. Il n’en parle à personne." },
-  { icon: "🚪", title: "Dans le couloir", text: "Un autre a peur de passer à certains endroits. Il se tait." },
-  { icon: "👤", title: "En classe", text: "Un troisième sait qu’un adulte dépasse les limites. Il ne dira rien." },
+  { code: "01 / COUR", title: "Dans la cour", text: "Un élève est moqué chaque jour. Il n’en parle à personne." },
+  { code: "02 / COULOIR", title: "Dans le couloir", text: "Un autre a peur de passer à certains endroits. Il se tait." },
+  { code: "03 / CLASSE", title: "En classe", text: "Un troisième sait qu’un adulte dépasse les limites. Il ne dira rien." },
 ];
 
 const STEPS = [
@@ -23,11 +23,11 @@ const STEPS = [
 ];
 
 const BENEFITS = [
-  { icon: "🤝", title: "Des parents reconnaissants", text: "Le jour où l’école découvre ce que leur enfant n’osait pas dire, et agit, ils s’en souviennent." },
-  { icon: "🔒", title: "Réglé en interne", text: "Vous traitez les problèmes calmement, avant qu’ils deviennent des affaires publiques qui abîment votre réputation." },
-  { icon: "⚖️", title: "Une discipline plus efficace", text: "Des dossiers clairs, des enquêtes courtes, des cas urgents jamais oubliés." },
-  { icon: "⭐", title: "Une école qui inspire confiance", text: "Vos élèves savent qu’on les écoute. Vos parents le savent aussi." },
-  { icon: "🎁", title: "Zéro coût, zéro risque", text: "100 % gratuit, et nous nous occupons de l’installation." },
+  { tag: "PARENTS", title: "Des parents reconnaissants", text: "Le jour où l’école découvre ce que leur enfant n’osait pas dire, et agit, ils s’en souviennent." },
+  { tag: "CONFIDENTIALITÉ", title: "Réglé en interne", text: "Vous traitez les problèmes calmement, avant qu’ils deviennent des affaires publiques qui abîment votre réputation." },
+  { tag: "OPÉRATIONS", title: "Une discipline plus efficace", text: "Des dossiers clairs, des enquêtes courtes, des cas urgents jamais oubliés." },
+  { tag: "RÉPUTATION", title: "Une école qui inspire confiance", text: "Vos élèves savent qu’on les écoute. Vos parents le savent aussi." },
+  { tag: "PILOTE", title: "Zéro coût, zéro risque", text: "100 % gratuit, et nous nous occupons de l’installation." },
 ];
 
 const FAQ = [
@@ -84,7 +84,11 @@ export default function SalesPage() {
     <div className="sales-page">
       <header className="sales-header">
         <div className="sales-wrap sales-header-inner">
-          <span className="sales-logo">🛡️ School Problem Hub</span>
+          <div className="sales-brand">
+            <span className="sales-dot" aria-hidden="true" />
+            <span className="sales-logo">School Problem Hub</span>
+            <span className="sales-mono-tag">v1.pilot</span>
+          </div>
           <a className="sales-btn sales-btn-small" href="#reserver">
             Réserver ma place
           </a>
@@ -97,7 +101,8 @@ export default function SalesPage() {
           <div className="sales-wrap sales-hero-grid">
             <div>
               <p className="sales-badge">
-                {PLACES_LEFT} places restantes sur {PLACES_TOTAL} écoles pilotes
+                <span className="sales-pulse" aria-hidden="true" />
+                {PLACES_LEFT}/{PLACES_TOTAL} places pilotes disponibles
               </p>
 
               <h1>Soyez la première école à savoir ce que vos élèves n’osent pas dire.</h1>
@@ -107,9 +112,14 @@ export default function SalesPage() {
                 avant qu’un problème ne devienne public. <strong>100 % gratuit.</strong>
               </p>
 
-              <a className="sales-btn" href="#reserver">
-                Demander l’implémentation gratuite
-              </a>
+              <div className="sales-hero-actions">
+                <a className="sales-btn" href="#reserver">
+                  Demander l’implémentation gratuite
+                </a>
+                <a className="sales-link" href="#workflow">
+                  Voir le fonctionnement →
+                </a>
+              </div>
 
               <ul className="sales-chips">
                 <li>100 % gratuit</li>
@@ -118,15 +128,36 @@ export default function SalesPage() {
               </ul>
             </div>
 
-            <div className="sales-phone" aria-hidden="true">
-              <div className="sales-phone-screen">
-                <small>Étape 1 sur 3</small>
-                <div className="sales-phone-bar"><span /></div>
-                <strong>De quel type de situation s’agit-il ?</strong>
-                <p>🔒 Anonyme : aucun compte, aucun nom demandé.</p>
-                <div className="sales-tile selected">👥 Harcèlement entre élèves</div>
-                <div className="sales-tile">⚠️ Violence ou menaces</div>
-                <div className="sales-tile">⚖️ Discrimination ou exclusion</div>
+            <div className="sales-workspace-preview" aria-hidden="true">
+              <div className="sales-window-bar">
+                <span className="sales-window-dots">
+                  <i /><i /><i />
+                </span>
+                <code>intake.sph.local</code>
+              </div>
+
+              <div className="sales-phone">
+                <div className="sales-phone-screen">
+                  <div className="sales-phone-meta">
+                    <small>ÉTAPE 1 / 3</small>
+                    <span>ANON</span>
+                  </div>
+                  <div className="sales-phone-bar"><span /></div>
+                  <strong>De quel type de situation s’agit-il ?</strong>
+                  <p>Aucun compte, aucun nom demandé côté élève.</p>
+                  <div className="sales-tile selected">
+                    <span>Harcèlement entre élèves</span>
+                    <code>active</code>
+                  </div>
+                  <div className="sales-tile">
+                    <span>Violence ou menaces</span>
+                    <code>02</code>
+                  </div>
+                  <div className="sales-tile">
+                    <span>Discrimination ou exclusion</span>
+                    <code>03</code>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -135,33 +166,44 @@ export default function SalesPage() {
         {/* 2. DOULEUR */}
         <section className="sales-section sales-alt">
           <div className="sales-wrap">
-            <h2>Ils souffrent en silence. Vous l’apprenez trop tard.</h2>
+            <div className="sales-section-head">
+              <span className="sales-kicker">01 — CONSTAT</span>
+              <h2>Ils souffrent en silence. Vous l’apprenez trop tard.</h2>
+            </div>
 
             <div className="sales-grid sales-grid-3">
               {PAIN.map((item) => (
                 <article className="sales-card" key={item.title}>
-                  <span className="sales-icon">{item.icon}</span>
+                  <code className="sales-code">{item.code}</code>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </article>
               ))}
             </div>
 
-            <p className="sales-quote">« Pourquoi l’école ne savait-elle pas ? »</p>
+            <blockquote className="sales-quote">
+              « Pourquoi l’école ne savait-elle pas ? »
+            </blockquote>
           </div>
         </section>
 
         {/* 3. RECADRAGE */}
         <section className="sales-section">
           <div className="sales-wrap">
-            <h2>Le silence n’est pas la preuve que tout va bien.</h2>
-            <p className="sales-center">
-              C’est la preuve que vos élèves n’ont pas de moyen sûr de parler.
-            </p>
+            <div className="sales-section-head">
+              <span className="sales-kicker">02 — COMPARATIF</span>
+              <h2>Le silence n’est pas la preuve que tout va bien.</h2>
+              <p className="sales-center">
+                C’est la preuve que vos élèves n’ont pas de moyen sûr de parler.
+              </p>
+            </div>
 
             <div className="sales-grid sales-grid-2">
               <article className="sales-card sales-without">
-                <h3>Sans SPH</h3>
+                <div className="sales-card-top">
+                  <h3>Sans SPH</h3>
+                  <code>baseline</code>
+                </div>
                 <ul>
                   <li>Le silence et les rumeurs</li>
                   <li>Une découverte tardive</li>
@@ -170,7 +212,10 @@ export default function SalesPage() {
               </article>
 
               <article className="sales-card sales-with">
-                <h3>Avec SPH</h3>
+                <div className="sales-card-top">
+                  <h3>Avec SPH</h3>
+                  <code>enabled</code>
+                </div>
                 <ul>
                   <li>L’information à temps</li>
                   <li>Des dossiers clairs et complets</li>
@@ -180,27 +225,30 @@ export default function SalesPage() {
             </div>
 
             <p className="sales-highlight">
-              SPH ne remplace pas votre discipline : il l’équipe.
+              <code>NOTE</code> SPH ne remplace pas votre discipline : il l’équipe.
             </p>
           </div>
         </section>
 
         {/* 4. COMMENT ÇA MARCHE */}
-        <section className="sales-section sales-alt">
+        <section className="sales-section sales-alt" id="workflow">
           <div className="sales-wrap">
-            <h2>Comment ça marche</h2>
+            <div className="sales-section-head">
+              <span className="sales-kicker">03 — WORKFLOW</span>
+              <h2>Comment ça marche</h2>
+            </div>
 
             <ol className="sales-grid sales-grid-4 sales-steps">
               {STEPS.map((item, index) => (
                 <li className="sales-card" key={item.title}>
-                  <span className="sales-step-number">{index + 1}</span>
+                  <span className="sales-step-number">0{index + 1}</span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </li>
               ))}
             </ol>
 
-            <p className="sales-center">
+            <p className="sales-center sales-cta-row">
               <a className="sales-btn" href="#reserver">Réserver ma place</a>
             </p>
           </div>
@@ -210,6 +258,7 @@ export default function SalesPage() {
         <section className="sales-section">
           <div className="sales-wrap sales-dossier-grid">
             <div>
+              <span className="sales-kicker">04 — FORMAT DE SORTIE</span>
               <h2>Un dossier clair, en un coup d’œil.</h2>
               <p>
                 Les détails demandés à l’élève sont déjà là : votre équipe
@@ -219,7 +268,7 @@ export default function SalesPage() {
 
             <div className="sales-dossier" aria-hidden="true">
               <div className="sales-dossier-top">
-                <strong>SCH-A1B2C3D4</strong>
+                <code>SCH-A1B2C3D4</code>
                 <span className="sales-urgent">URGENT</span>
               </div>
               <dl>
@@ -235,19 +284,22 @@ export default function SalesPage() {
         {/* 6. BÉNÉFICES */}
         <section className="sales-section sales-alt">
           <div className="sales-wrap">
-            <h2>Ce que votre école y gagne</h2>
+            <div className="sales-section-head">
+              <span className="sales-kicker">05 — IMPACT</span>
+              <h2>Ce que votre école y gagne</h2>
+            </div>
 
             <div className="sales-grid sales-grid-3">
               {BENEFITS.map((item) => (
                 <article className="sales-card" key={item.title}>
-                  <span className="sales-icon">{item.icon}</span>
+                  <code className="sales-code">{item.tag}</code>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </article>
               ))}
             </div>
 
-            <p className="sales-center">
+            <p className="sales-center sales-cta-row">
               <a className="sales-btn" href="#reserver">Demander l’implémentation gratuite</a>
             </p>
           </div>
@@ -256,7 +308,10 @@ export default function SalesPage() {
         {/* 7. FAQ */}
         <section className="sales-section">
           <div className="sales-wrap sales-narrow">
-            <h2>Vos questions</h2>
+            <div className="sales-section-head">
+              <span className="sales-kicker">06 — FAQ</span>
+              <h2>Vos questions</h2>
+            </div>
 
             {FAQ.map((item) => (
               <details className="sales-faq" key={item.q}>
@@ -270,46 +325,77 @@ export default function SalesPage() {
         {/* 8-9. OFFRE + CONTACT */}
         <section className="sales-section sales-offer" id="reserver">
           <div className="sales-wrap sales-narrow">
-            <h2>{PLACES_TOTAL} écoles pilotes. Gratuit.</h2>
-            <p className="sales-center">
-              100 % gratuit, sans abonnement. Nous installons SPH pour vous
-              pendant notre phase de lancement.
-            </p>
-
-            <div className="sales-progress" role="img"
-              aria-label={`${taken} école sur ${PLACES_TOTAL} déjà inscrite`}>
-              <div style={{ width: `${(taken / PLACES_TOTAL) * 100}%` }} />
+            <div className="sales-section-head">
+              <span className="sales-kicker">07 — DÉPLOIEMENT</span>
+              <h2>{PLACES_TOTAL} écoles pilotes. Gratuit.</h2>
+              <p className="sales-center">
+                100 % gratuit, sans abonnement. Nous installons SPH pour vous
+                pendant notre phase de lancement.
+              </p>
             </div>
-            <p className="sales-places">{PLACES_LEFT} places restantes</p>
+
+            <div className="sales-quota-box">
+              <div className="sales-quota-meta">
+                <code>QUOTA PILOTE</code>
+                <span className="sales-places">{PLACES_LEFT} places restantes</span>
+              </div>
+              <div
+                className="sales-progress"
+                role="img"
+                aria-label={`${taken} école sur ${PLACES_TOTAL} déjà inscrite`}
+              >
+                <div style={{ width: `${(taken / PLACES_TOTAL) * 100}%` }} />
+              </div>
+            </div>
 
             <ul className="sales-included">
               {INCLUDED.map((item) => (
-                <li key={item}>✓ {item}</li>
+                <li key={item}>
+                  <code>[ok]</code>
+                  <span>{item}</span>
+                </li>
               ))}
             </ul>
 
             <form className="sales-form" onSubmit={handleSubmit}>
               <label>
                 Nom de l’école *
-                <input value={school} onChange={(e) => setSchool(e.target.value)} />
+                <input
+                  value={school}
+                  onChange={(e) => setSchool(e.target.value)}
+                  placeholder="Ex. Collège Saint-Georges"
+                />
               </label>
               <label>
                 Commune
-                <input value={commune} onChange={(e) => setCommune(e.target.value)} />
+                <input
+                  value={commune}
+                  onChange={(e) => setCommune(e.target.value)}
+                  placeholder="Ex. Gombe"
+                />
               </label>
               <label>
                 Nom du directeur / de la directrice *
-                <input value={director} onChange={(e) => setDirector(e.target.value)} />
+                <input
+                  value={director}
+                  onChange={(e) => setDirector(e.target.value)}
+                  placeholder="Prénom et nom"
+                />
               </label>
               <label>
                 Téléphone / WhatsApp *
-                <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+243 ..."
+                />
               </label>
 
               {error && <p className="sales-error" role="alert">{error}</p>}
 
               <button className="sales-btn" type="submit">
-                💬 Réserver ma place sur WhatsApp
+                Réserver ma place sur WhatsApp
               </button>
             </form>
 
@@ -322,11 +408,12 @@ export default function SalesPage() {
       </main>
 
       <footer className="sales-footer">
-        <div className="sales-wrap">
-          <strong>🛡️ School Problem Hub</strong>
+        <div className="sales-wrap sales-footer-inner">
+          <strong>School Problem Hub</strong>
           <span>Écoute · Protection · Action — © 2026</span>
         </div>
       </footer>
     </div>
   );
 }
+
