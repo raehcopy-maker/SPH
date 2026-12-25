@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap");
+
+/* Thème « Refuge » : pages élève uniquement */
+.portal-shell {
+  --sand: #f4eee3;
+  --cream: #fffdf8;
+  --sage: #e1eadd;
+  --green: #3f6249;
+  --ink: #2f3b32;
+  --color-accent: var(--green);
+  --color-accent-light: var(--sage);
+  --color-text-main: var(--ink);
+  --color-text-body: var(--ink);
+  --color-text-muted: #56655a;
+  --color-border-light: #e6ded0;
+  --color-border-medium: #d8d0c0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: Nunito, system-ui, sans-serif;
+}
+
+.portal-shell :is(.wizard-page, .success-page) { background: var(--sand); }
+.portal-shell .site-header { background: var(--sand); border-bottom: 0; }
+.portal-shell .brand-icon { background: var(--green); border-radius: 50%; }
+.portal-shell .header-button {
+  min-height: 44px;
+  background: transparent;
+  border: 1px solid #6b7f6e;
+  border-radius: 22px;
+  color: var(--ink);
+}
+
+.portal-shell .wizard-stage { margin-top: 14px; }
+.portal-shell .wizard-stage::before {
+  content: "Tu es au bon endroit. Prends ton temps.";
+  display: block;
+  margin: 0 4px 14px;
+  color: var(--green);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.portal-shell :is(.report-form, .success-card) {
+  background: var(--cream);
+  border: 0;
+  border-radius: 28px;
+  box-shadow: none;
+}
+
+.portal-shell .wizard-title { color: var(--ink); font-weight: 800; }
+.portal-shell .wizard-reassurance {
+  background: var(--sage);
+  color: var(--ink);
+  border-radius: 18px;
+}
+
+.portal-shell .wizard-category-tile {
+  background: #fff;
+  border: 2px solid var(--color-border-light);
+  border-radius: 18px;
+}
+.portal-shell .wizard-category-tile:hover { border-color: var(--green); }
+.portal-shell .wizard-category-tile.selected {
+  background: var(--sage);
+  border-color: var(--green);
+  font-weight: 800;
+}
+
+.portal-shell .wizard-step-pill.active { background: var(--green); border-color: var(--green); }
+.portal-shell .wizard-progress-fill { background: var(--green); }
+
+.portal-shell :is(.primary-button, .submit-button) {
+  min-height: 52px;
+  background: var(--green);
+  border-radius: 26px;
+}
+.portal-shell .secondary-button {
+  color: var(--green);
+  border-radius: 26px;
+}
+
+.portal-shell :is(.form-group input, .form-group textarea, .tracking-form input) {
+  border-radius: 16px;
+  font-size: 16px;
+}
+.portal-shell :is(input, textarea):focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--sage); }
+
+.portal-shell .urgent-option { border-radius: 18px; }
+.portal-shell .report-number { background: var(--sage); border-radius: 20px; }
+.portal-shell .report-number strong { color: var(--green); }
