@@ -7,7 +7,7 @@ const PLACES_TOTAL = 10;
 const PLACES_LEFT = 9;
 
 // Numéro WhatsApp au format international, sans « + » ni espaces.
-const WHATSAPP_NUMBER = "243823098304";
+const WHATSAPP_NUMBER = "243821671806";
 
 const PAIN = [
   { code: "01 / COUR", title: "Dans la cour", text: "Un élève est moqué chaque jour. Il n’en parle à personne." },
